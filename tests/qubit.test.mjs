@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import katex from 'katex';
-import { gateIds, gateMatrix, applyGate, blochVector, blochAngles, gateTrajectory, probability, zeroQubit } from '../src/lib/physics/quantum/qubit.ts';
+import { gateIds, gateMatrix, applyGate, blochVector, blochAngles, gateTrajectory, probability, qubitPresets, zeroQubit } from '../src/lib/physics/quantum/qubit.ts';
 import { qubitGates, qubitModel } from '../src/lib/content/quantum.ts';
 import { qubitStateEquation } from '../src/lib/calculators/qubit.ts';
 import { projectBloch, defaultBlochCamera, blochAngleGuides } from '../src/lib/visualization/bloch.ts';
@@ -144,4 +144,14 @@ test('Bloch camera preserves right-handedness for every viewing direction', () =
   const y = projectBloch(basis[1], defaultBlochCamera);
   assert.ok(x.x < 240 && x.y > 195);
   assert.ok(y.x > 240 && y.y > 195);
+});
+
+test('six state presets are normalized and point along the signed Bloch axes', () => {
+  const axes = [ [0,0,1], [0,0,-1], [1,0,0], [-1,0,0], [0,1,0], [0,-1,0] ];
+  assert.deepEqual(qubitPresets.map(preset => preset.id), ['0', '1', '+', '−', 'i', '−i']);
+  qubitPresets.forEach(({state}, index) => {
+    close(probability(state[0]) + probability(state[1]), 1);
+    const [x,y,z] = axes[index];
+    vectorClose(blochVector(state), {x,y,z});
+  });
 });

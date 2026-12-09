@@ -1,5 +1,4 @@
 export const ui = {
-  stepByStepSolution: 'Step-by-step solution',
   homeTitle: 'Physics calculators and theory',
   homeDescription: 'Calculators, formulas and model assumptions for mechanics, thermodynamics, electricity, waves, optics and quantum physics.',
   mainNavigation: 'Main navigation', menu: 'Main menu',
@@ -18,7 +17,7 @@ export const ui = {
 export const calculatorUi = {
   help: 'Input help',
   initialPosition: 'Initial position', position: 'Position', velocity: 'Velocity', time: 'Time',
-  invalidNumber: 'Enter a number or an expression using (), +, -, *, / and ^. Prefixes p, n, u, m, c, d, k, M, G and T are case-sensitive. Example: (1k + 2m) / 2.',
+  invalidNumber: 'Enter a number or an expression using (), +, -, *, / and ^, with constants e and pi (π). Prefixes p, n, u, m, c, d, k, M, G and T are case-sensitive. Example: (1k + 2m) / 2.',
   'non-finite': 'These values exceed the supported numerical range.',
   'negative-time': 'Elapsed time must be zero or positive.',
   'too-many': 'Leave one field empty to calculate its value.',
@@ -26,7 +25,7 @@ export const calculatorUi = {
   underdetermined: 'These values do not determine a unique result (division by zero).',
   unitConversion: 'Convert to SI units',
   unitFor: 'Unit for', calculated: 'Calculated', assumed: 'Assumed: 0',
-  precision: 'Numbers or expressions: (), +, -, *, /, ^. Prefixes: 1.5k, 250m, 20u. Results: 3 significant figures.',
+  precision: 'Numbers or expressions: (), +, -, *, /, ^; constants e, pi (π). Prefixes: 1.5k, 250m, 20u. Results: 3 significant figures.',
   reset: 'Reset', assumption: 'Initial position assumed: s₀ = 0 m.', working: 'Calculation steps'
 } as const;
 
@@ -135,8 +134,8 @@ export const qubitUi = {
   showMatrices: 'Show matrices', hideMatrices: 'Hide matrices',
   pauli: 'Pauli gates', squareRoot: 'Square-root gates', hadamard: 'Hadamard', rotations: 'Rotation gates', general: 'General gate',
   rotationAngle: 'rotation angle', theta: 'polar rotation', phi: 'output phase', lambda: 'input phase',
-  defaults: 'Blank angle fields use γ = π/2, θ = π/2 and φ = λ = 0. U uses the IBM convention: θ ∈ [0, π], φ, λ ∈ [0, 2π).',
-  invalidAngle: 'Enter finite angles. For U, use θ ∈ [0, π] and φ, λ ∈ [0, 2π). Rotation angles γ must be between −2π and 2π.',
+  defaults: 'Blank angle fields use θ = π/2 and φ = λ = 0. U uses the IBM convention: θ ∈ [0, π], φ, λ ∈ [0, 2π).',
+  invalidAngle: 'Enter finite angles. For U, use θ ∈ [0, π] and φ, λ ∈ [0, 2π). Rotation angles θ must be between −2π and 2π.',
   currentState: 'Current state', probabilities: 'Z-basis probabilities', coordinates: 'Bloch coordinates',
   assumptions: 'One pure, isolated qubit; ideal gates, no noise, entanglement or measurement collapse. Probabilities are predictions in the Z basis. Global phase is invisible on the Bloch sphere. Animation timing is illustrative.',
   start: 'Initial state', undefinedPhase: 'undefined at the poles',

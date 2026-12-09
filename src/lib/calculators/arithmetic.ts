@@ -1,4 +1,4 @@
-/** Restricted scalar arithmetic: no identifiers, functions, units or executable code.
+/** Restricted scalar arithmetic: only e and pi (also π) as constants; no functions, units or executable code.
  * Prefixes belong to individual numeric literals; units are applied by the caller once.
  * Power is right-associative and binds more tightly than a leading sign: -2^2 = -4.
  */
@@ -13,10 +13,12 @@ export function evaluateArithmetic(text:string,literal:(number:string,prefix:str
  function primary():number {
   spaces();
   if(take('(')){const value=nested(sum);if(!take(')'))invalid();return value;}
+  const constant=text.slice(offset).match(/^(pi|π|e)(?![A-Za-z0-9_π])/);
+  if(constant){offset+=constant[0].length;if(++tokens>512)invalid();return constant[0]==='e'?Math.E:Math.PI;}
   const match=text.slice(offset).match(/^(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?/);
   if(!match)invalid();
   offset+=match![0].length;if(++tokens>512)invalid();spaces();
-  const suffix=/^[pnumcdkMGTµμ]/.test(text.slice(offset))?text[offset++].replace(/[µμ]/,'u'):'';
+  const suffix=!text.slice(offset).startsWith('pi')&&/^[pnumcdkMGTµμ]/.test(text.slice(offset))?text[offset++].replace(/[µμ]/,'u'):'';
   hasPrefix ||= suffix!=='';
   return finite(literal(match![0].replace(',','.'),suffix));
  }
@@ -34,6 +36,7 @@ export function evaluateArithmetic(text:string,literal:(number:string,prefix:str
   while(true){
    if(take('*')){const rhs=unary(),next=finite(value*rhs);if(next===0&&value!==0&&rhs!==0)invalid();value=next;}
    else if(take('/')){const rhs=unary();if(rhs===0)invalid();const next=finite(value/rhs);if(next===0&&value!==0)invalid();value=next;}
+   else if(/^(?:pi|π|e)(?![A-Za-z0-9_π])/.test(text.slice(offset))){const rhs=unary(),next=finite(value*rhs);if(next===0&&value!==0&&rhs!==0)invalid();value=next;}
    else return value;
   }
  }

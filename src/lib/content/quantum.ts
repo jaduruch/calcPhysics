@@ -7,9 +7,9 @@ export const qubitGates: readonly { id: GateId; label: string; matrix: string }[
   { id: 'sqrtX', label: '√X', matrix: String.raw`\sqrt{X} = \frac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}` },
   { id: 'sqrtZ', label: '√Z', matrix: String.raw`\sqrt{Z} = S = \begin{pmatrix}1&0\\0&i\end{pmatrix}` },
   { id: 'H', label: 'H', matrix: String.raw`H = \frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}` },
-  { id: 'Rx', label: 'Rₓ', matrix: String.raw`R_x(\gamma)=\begin{pmatrix}\cos\frac\gamma2&-i\sin\frac\gamma2\\-i\sin\frac\gamma2&\cos\frac\gamma2\end{pmatrix}` },
-  { id: 'Ry', label: 'Rᵧ', matrix: String.raw`R_y(\gamma)=\begin{pmatrix}\cos\frac\gamma2&-\sin\frac\gamma2\\\sin\frac\gamma2&\cos\frac\gamma2\end{pmatrix}` },
-  { id: 'Rz', label: 'Rz', matrix: String.raw`R_z(\gamma)=\begin{pmatrix}e^{-i\gamma/2}&0\\0&e^{i\gamma/2}\end{pmatrix}` },
+  { id: 'Rx', label: 'Rₓ', matrix: String.raw`R_x(\theta)=\begin{pmatrix}\cos\frac\theta2&-i\sin\frac\theta2\\-i\sin\frac\theta2&\cos\frac\theta2\end{pmatrix}` },
+  { id: 'Ry', label: 'Rᵧ', matrix: String.raw`R_y(\theta)=\begin{pmatrix}\cos\frac\theta2&-\sin\frac\theta2\\\sin\frac\theta2&\cos\frac\theta2\end{pmatrix}` },
+  { id: 'Rz', label: 'Rz', matrix: String.raw`R_z(\theta)=\begin{pmatrix}e^{-i\theta/2}&0\\0&e^{i\theta/2}\end{pmatrix}` },
   { id: 'U', label: 'U', matrix: String.raw`U(\theta,\phi,\lambda)=\begin{pmatrix}\cos\frac\theta2&-e^{i\lambda}\sin\frac\theta2\\e^{i\phi}\sin\frac\theta2&e^{i(\phi+\lambda)}\cos\frac\theta2\end{pmatrix}` }
 ];
 export const qubitModel: ModelDefinition = {
@@ -25,8 +25,7 @@ export const qubitModel: ModelDefinition = {
     { label: 'Bloch representation (up to global phase)', expression: String.raw`|\psi\rangle\sim\cos\frac\theta2|0\rangle+e^{i\phi}\sin\frac\theta2|1\rangle` },
     { label: 'Bloch vector', expression: String.raw`\mathbf r=(2\operatorname{Re}(\alpha^*\beta),\;2\operatorname{Im}(\alpha^*\beta),\;|\alpha|^2-|\beta|^2)` },
     { label: 'Gate action', expression: String.raw`\begin{pmatrix}\alpha'\\\beta'\end{pmatrix}=G\begin{pmatrix}\alpha\\\beta\end{pmatrix}` },
-    { label: 'Z-basis probabilities', expression: String.raw`P(0)=|\alpha|^2,\quad P(1)=|\beta|^2` },
-    ...qubitGates.map(gate => ({ label: gate.label, expression: gate.matrix }))
+    { label: 'Z-basis probabilities', expression: String.raw`P(0)=|\alpha|^2,\quad P(1)=|\beta|^2` }
   ],
   notes: [
     { text: 'Requires complex numbers, vectors and matrix multiplication. This simulator describes one pure, isolated qubit with ideal unitary gates. It excludes noise, mixed states, entanglement and measurement collapse. Probabilities refer to measurement in the computational (Z) basis.' },

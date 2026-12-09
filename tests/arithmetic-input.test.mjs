@@ -26,8 +26,16 @@ test('selected unit is applied once after scalar arithmetic, including offset un
  assert.equal(changeQuantityUnit('18+18','velocity','km/h','m/s'),'10');
 });
 test('malformed, unsupported and executable syntax never evaluates',()=>{
- for(const raw of ['1+','(1+2','1+2)','()','1//2','2**3','2(3)','(2+3)k','1 2','1,234.5','2K','2mm','1e','1e-','NaN','Infinity','Math.PI','sqrt(4)','alert(1)','globalThis.x=1','1;2','1/*x*/+2','<script>','2%1','[1+2]'])assert.equal(parseQuantity(raw).status,'invalid',raw);
+ for(const raw of ['1+','(1+2','1+2)','()','1//2','2**3','2(3)','(2+3)k','1 2','1,234.5','2K','2mm','1e-','NaN','Infinity','Math.PI','sqrt(4)','alert(1)','globalThis.x=1','1;2','1/*x*/+2','<script>','2%1','[1+2]'])assert.equal(parseQuantity(raw).status,'invalid',raw);
 });
 test('singular, nonreal, overflow, underflow and excessive expressions are invalid',()=>{
  for(const raw of ['1/0','0/0','0^0','0^-1','(-1)^.5','1e308*2','2^1024','1e-300*1e-100','1e-300/1e100','1e-200^2','1e-999+1','1e999-1e999','('.repeat(200)+'1'+')'.repeat(200),'1+'.repeat(1000)+'1',' '.repeat(4097)+'1+2'])assert.equal(parseQuantity(raw).status,'invalid',raw.slice(0,50));
+});
+
+test('Euler and circle constants compose with arithmetic, prefixes and selected units',()=>{
+ for(const [raw,expected] of [['e',Math.E],['pi',Math.PI],['π',Math.PI],['2*pi',2*Math.PI],['pi/2',Math.PI/2],['e^2',Math.E**2],['2e',2*Math.E],['2pi',2*Math.PI],['2π',2*Math.PI],['2e^2',2*Math.E**2],['2e3',2000],['2e-3',.002],['2pi^2',2*Math.PI**2],['-pi^2',-(Math.PI**2)],['1e3+e',1000+Math.E],['1p*pi',1e-12*Math.PI],['1k+pi',1000+Math.PI]])near(value(raw),expected);
+ near(parseQuantityInUnit('pi/2','angle','rad').value,Math.PI/2);
+ near(parseQuantityInUnit('pi','angle','°').value,Math.PI*Math.PI/180);
+ assert.equal(parseQuantity(' pi / 2 ').expression,' pi / 2 ');
+ for(const raw of ['pie','exp(1)','PI','E','pi2','pi k','epi','e(2)','e^1000','e^-1000'])assert.equal(parseQuantity(raw).status,'invalid',raw);
 });

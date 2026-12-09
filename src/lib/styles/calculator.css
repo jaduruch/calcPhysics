@@ -27,7 +27,7 @@
   .quantity-field.pending:focus-within { opacity: 1; }
 
   .qubit-button { border: none; border-radius: var(--control-radius); background: var(--color-control); color: var(--color-text); min-height: var(--control-height); padding: 8px 16px; font-size: .8125rem; }
-  .qubit-button:hover:not(:disabled) { color: var(--color-accent); }
+  .qubit-button:hover:not(:disabled) { background: var(--color-control-hover); }
   .qubit-button:disabled { opacity: .45; }
 
 .motion-charts { margin-top: 28px; }

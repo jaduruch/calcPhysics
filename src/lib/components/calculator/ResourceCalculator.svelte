@@ -6,6 +6,7 @@
   import {parseQuantityInUnit} from '#lib/calculators/quantities.ts';
   import {resourceEquations,resourceDisplaySymbol} from '#lib/calculators/resource-equations.ts';
   import {resourceUi as text,calculatorUi,text as translate} from '#lib/i18n/runtime.ts';
+  import BeatsDiagram from './BeatsDiagram.svelte';
   import HookeDiagram from './HookeDiagram.svelte';
   import KeplerDiagram from './KeplerDiagram.svelte';
   import PulleyDiagram from './PulleyDiagram.svelte';
@@ -43,7 +44,7 @@
 <CalculatorShell>
   <div class="input-grid">
     {#each definition.fields as field}
-      <div onfocusin={()=>{if(modelId==='hookes-law')focused=field.id;}} onfocusout={event=>{if(modelId==='hookes-law'&&(!(event.relatedTarget instanceof Node)||!event.currentTarget.contains(event.relatedTarget)))focused=null;}}>
+      <div onfocusin={()=>{if(modelId==='hookes-law'||modelId==='acoustic-beats')focused=field.id;}} onfocusout={event=>{if((modelId==='hookes-law'||modelId==='acoustic-beats')&&(!(event.relatedTarget instanceof Node)||!event.currentTarget.contains(event.relatedTarget)))focused=null;}}>
       <QuantityField id={`${modelId}-${field.id}`} symbol={resourceDisplaySymbol(field.symbol)} name={field.name} kind={field.kind} raw={raw[field.id]??''} unit={unit(field.id)} invalid={invalid.includes(field.id)} state={physics.defaults?.[field.id]!==undefined&&!(raw[field.id]??'').trim()?`${text.defaultValue} ${physics.defaults[field.id]} ${unitGroups[field.kind].si}`:''} describedby={statusId} onvalue={value=>raw[field.id]=value} onunit={next=>changeUnit(field.id,next)} />
       </div>
     {/each}
@@ -69,6 +70,7 @@
   {#if modelId==='kepler-ellipse'||modelId==='kepler-areas'}
     <KeplerDiagram {modelId} result={result.status==='success'?result:null} enteredE={parsed.e?.status==='valid'&&parsed.e.value>=0&&parsed.e.value<1?parsed.e.value:undefined}/>
   {/if}
+  {#if modelId==='acoustic-beats'}<BeatsDiagram f1={parsed.f1?.status==='valid'&&!invalid.includes('f1')?parsed.f1.value:undefined} f2={parsed.f2?.status==='valid'&&!invalid.includes('f2')?parsed.f2.value:undefined} {focused}/>{/if}
   {#if modelId==='hookes-law'}<HookeDiagram values={hookeValues} {focused}/>{/if}
   <p class="assumption">{translate(definition.assumption)}</p>
 </CalculatorShell>

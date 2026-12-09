@@ -10,7 +10,10 @@
 
 <section class="site-search" aria-labelledby={`${id}-label`}>
   <label id={`${id}-label`} for={`${id}-input`}>{searchUi.label}</label>
+  <div class="search-field">
+    <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
   <input id={`${id}-input`} type="search" value={query} placeholder={searchUi.placeholder} autocomplete="off" spellcheck="false" aria-controls={`${id}-results`} aria-describedby={`${id}-status`} oninput={event => { query = event.currentTarget.value; visibleCount = 12; }} onkeydown={event => { if (event.key === 'Escape') { query = ''; event.currentTarget.value = ''; } }} />
+  </div>
   <p id={`${id}-status`} role="status" aria-live="polite" aria-atomic="true">{#if query.trim()}{results.length ? `${Math.min(visibleCount, results.length)} / ${results.length} ${results.length === 1 ? searchUi.result : searchUi.results}` : searchUi.noResults}{/if}</p>
   <ul id={`${id}-results`} class="search-pills">
     {#each results.slice(0, visibleCount) as result (result.id)}
@@ -21,9 +24,11 @@
 </section>
 
 <style>
-  .site-search { max-width: 56rem; margin: 0 0 32px; }
+  .site-search { width: 100%; margin: 0 0 32px; }
   label { display: block; margin-bottom: 10px; font-weight: 600; font-size: .875rem; }
-  input { display: block; width: 100%; min-height: var(--control-height); padding: 12px 16px; border: 1px solid transparent; border-radius: var(--control-radius); color: var(--color-text); background: var(--color-control); font: inherit; }
+  .search-field { position: relative; }
+  .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+  input { display: block; width: 100%; min-height: var(--control-height); padding: 12px 16px 12px 46px; border: 1px solid transparent; border-radius: var(--control-radius); color: var(--color-text); background: var(--color-control); font: inherit; }
   input::placeholder { color: var(--color-text-muted); opacity: 1; }
   input:focus { outline: none; border-color: var(--color-border); }
   p { min-height: 0; margin: 8px 0 0; font-size: .8125rem; color: var(--color-text-muted); }

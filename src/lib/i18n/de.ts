@@ -1,6 +1,5 @@
 /** German UI. Complete UI dictionaries; tests require parity with English. */
 export const ui = {
-  stepByStepSolution: 'Schritt-für-Schritt-Lösungsweg',
   homeTitle: 'Physikrechner und Theorie',
   homeDescription: 'Rechner, Formeln und Modellannahmen zu Mechanik, Thermodynamik, Elektrotechnik, Wellen, Optik und Quantenphysik.',
   mainNavigation: 'Hauptnavigation', menu: 'Hauptmenü', home: 'Startseite', subjects: 'Physik entdecken', subjectLabel: 'Themenübersicht',
@@ -13,11 +12,11 @@ export const ui = {
 export const calculatorUi = {
   help: 'Eingabehilfe',
   initialPosition: 'Anfangsort', position: 'Ort', velocity: 'Geschwindigkeit', time: 'Zeit',
-  invalidNumber: 'Gib eine Zahl oder einen Ausdruck mit (), +, -, *, / und ^ ein. Präfixe p, n, u, m, c, d, k, M, G und T unterscheiden Gross- und Kleinschreibung. Beispiel: (1k + 2m) / 2.',
+  invalidNumber: 'Gib eine Zahl oder einen Ausdruck mit (), +, -, *, / und ^ sowie den Konstanten e und pi (π) ein. Präfixe p, n, u, m, c, d, k, M, G und T unterscheiden Gross- und Kleinschreibung. Beispiel: (1k + 2m) / 2.',
   'non-finite': 'Diese Werte überschreiten den unterstützten Zahlenbereich.', 'negative-time': 'Die verstrichene Zeit muss null oder positiv sein.',
   'too-many': 'Lass ein Feld frei, um seinen Wert zu berechnen.', noSolution: 'Für diese Werte existiert keine Lösung mit nichtnegativer Zeit.',
   underdetermined: 'Diese Werte bestimmen kein eindeutiges Ergebnis (Division durch null).', unitConversion: 'In SI-Einheiten umrechnen', unitFor: 'Einheit für', calculated: 'Berechnet', assumed: 'Angenommen: 0',
-  precision: 'Zahlen oder Ausdrücke: (), +, -, *, /, ^. Präfixe: 1,5k, 250m, 20u. Ergebnisse: 3 signifikante Stellen.', reset: 'Zurücksetzen', assumption: 'Angenommener Anfangsort: s₀ = 0 m.', working: 'Rechenweg'
+  precision: 'Zahlen oder Ausdrücke: (), +, -, *, /, ^; Konstanten e, pi (π). Präfixe: 1,5k, 250m, 20u. Ergebnisse: 3 signifikante Stellen.', reset: 'Zurücksetzen', assumption: 'Angenommener Anfangsort: s₀ = 0 m.', working: 'Rechenweg'
 };
 export const chartUi = {
  title: 'Bewegungsdiagramme', positionDescription: 'Ort über der Zeit. Die Steigung der Geraden entspricht der Geschwindigkeit.', velocityDescription: 'Konstante Geschwindigkeit über der Zeit. Die vorzeichenbehaftete Fläche unter der Geraden entspricht der Ortsänderung.', zeroInterval: 'Das Zeitintervall ist null; nur der Anfangspunkt wird dargestellt.', empty: 'Schematische Kurve ohne Zahlenskala. Berechnete Werte erscheinen, sobald eine Berechnung möglich ist.'
@@ -115,8 +114,8 @@ export const qubitUi = {
  sphere: 'Blochkugel', orbitLabel: '3D-Blochkugel drehen', orbitHelp: 'Zum Drehen ziehen. Bei fokussierter Ansicht mit den Pfeiltasten drehen und mit Home die Kamera zurücksetzen.', resetView: 'Ansicht zurücksetzen', loading: 'Interaktive 3D-Ansicht wird geladen…', viewError: 'Die interaktive Ansicht konnte nicht geladen werden. Zustandsamplituden und Wahrscheinlichkeiten bleiben verfügbar.', showMatrices: 'Matrizen anzeigen', hideMatrices: 'Matrizen ausblenden', pauli: 'Pauli-Gatter', squareRoot: 'Wurzelgatter', hadamard: 'Hadamard', rotations: 'Rotationsgatter', general: 'Allgemeines Gatter', rotationAngle: 'Drehwinkel', theta: 'Polardrehung', phi: 'Ausgangsphase', lambda: 'Eingangsphase', currentState: 'Aktueller Zustand', probabilities: 'Wahrscheinlichkeiten in der Z-Basis', coordinates: 'Blochkoordinaten', start: 'Anfangszustand', undefinedPhase: 'an den Polen undefiniert', defaultHalfPi: 'Standard π/2', defaultZero: 'Standard 0', rotationHint: 'Positive Drehungen folgen der Rechte-Hand-Regel.', reducedMotion: 'Reduzierte Bewegung: Gatter werden ohne Animation angewendet.',
 
 "sphereDescription":"Perspektivische 3D-Ansicht des reinen Qubits. Der blaue Pfeil ist der Bloch-Vektor; die gepunktete blaue Kurve zeigt den letzten Gatterpfad. Der +z-Pol ist |0⟩, der −z-Pol |1⟩. Gestrichelte Hilfslinien projizieren den Vektor auf die xy-Ebene; θ wird ab +z gemessen, φ ab +x in Richtung +y. Bei |1⟩ zeigt ein Halbkreis in der xz-Ebene θ = 180°. Der Azimut ist an beiden Polen undefiniert.",
-"defaults":"Leere Winkelfelder verwenden γ = π/2, θ = π/2 und φ = λ = 0. U verwendet die IBM-Konvention: θ ∈ [0, π], φ, λ ∈ [0, 2π).",
-"invalidAngle":"Endliche Winkel eingeben. Für U gilt θ ∈ [0, π] und φ, λ ∈ [0, 2π). Rotationswinkel γ müssen zwischen −2π und 2π liegen.",
+"defaults":"Leere Winkelfelder verwenden θ = π/2 und φ = λ = 0. U verwendet die IBM-Konvention: θ ∈ [0, π], φ, λ ∈ [0, 2π).",
+"invalidAngle":"Endliche Winkel eingeben. Für U gilt θ ∈ [0, π] und φ, λ ∈ [0, 2π). Rotationswinkel θ müssen zwischen −2π und 2π liegen.",
 "assumptions":"Ein reines, isoliertes Qubit; ideale Gatter ohne Rauschen, Verschränkung oder Messkollaps. Die Wahrscheinlichkeiten sind Vorhersagen in der Z-Basis. Die globale Phase ist auf der Blochkugel unsichtbar. Die Animationszeit dient nur der Veranschaulichung.",
 };
 export const dopplerUi = {

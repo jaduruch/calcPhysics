@@ -1,7 +1,7 @@
 <script lang="ts">
   import { defaultInputUnit } from '#lib/physics/units.ts';
   import { onMount, type Component } from 'svelte';
-  import { applyGate, blochAngles, blochVector, gateTrajectory, probability, zeroQubit, type Gate, type GateId, type Qubit, type Vector3 } from '#lib/physics/quantum/qubit.ts';
+  import { applyGate, blochAngles, blochVector, gateTrajectory, probability, qubitPresets, zeroQubit, type Gate, type GateId, type Qubit, type Vector3 } from '#lib/physics/quantum/qubit.ts';
   import { qubitGates } from '#lib/content/quantum.ts';
   import { qubitNumber, qubitStateEquation } from '#lib/calculators/qubit.ts';
   import { parseQuantityInUnit } from '#lib/calculators/quantities.ts';
@@ -46,6 +46,11 @@
     if (active) qubitState = active.after;
     active = null; progress = 1; startTime = null;
   }
+  function setState(state: Qubit) {
+    finish();
+    qubitState = state;
+    trajectory = [];
+  }
   function frame(time: number) {
     if (!active) return;
     if (document.hidden || !root.closest('details')?.open || reducedMotion) { finish(); return; }
@@ -79,14 +84,22 @@
 <CalculatorShell>
   <div bind:this={root} class="qubit-simulator">
     <div class="qubit-controls">
+      <div class="gate-section" role="group" aria-label={text.start}>
+        <span>{text.start}</span>
+        {#each [qubitPresets.slice(0, 2), qubitPresets.slice(2)] as presets}
+        <div class="gate-buttons">
+          {#each presets as preset}
+            <button class="qubit-button" type="button" data-state-preset={preset.id} disabled={!mounted} onclick={() => setState(preset.state)}>|{preset.id}⟩</button>
+          {/each}
+        </div>
+        {/each}
+      </div>
       <div class="gate-section"><QubitGateInfo label={text.pauli} gates={['X', 'Y', 'Z']} /><div class="gate-buttons">{#each qubitGates.slice(0, 3) as gate}<button class="qubit-button" type="button" data-gate={gate.id} disabled={!mounted || !!active} onclick={() => apply(gate.id)}>{gate.label}</button>{/each}</div></div>
-      <div class="gate-pair">
         <div class="gate-section"><QubitGateInfo label={text.squareRoot} gates={['sqrtX', 'sqrtZ']} /><div class="gate-buttons">{#each qubitGates.slice(3, 5) as gate}<button class="qubit-button" type="button" data-gate={gate.id} disabled={!mounted || !!active} onclick={() => apply(gate.id)}>{gate.label}</button>{/each}</div></div>
         <div class="gate-section"><QubitGateInfo label={text.hadamard} gates={['H']} /><div class="gate-buttons"><button class="qubit-button" type="button" data-gate="H" disabled={!mounted || !!active} onclick={() => apply('H')}>H</button></div></div>
-      </div>
       <div class="gate-section">
         <QubitGateInfo label={text.rotations} gates={['Rx', 'Ry', 'Rz']} />
-        <QuantityField id="qubit-gamma" symbol="γ" name={text.rotationAngle} kind="angle" raw={raw.gamma} unit={units.gamma} state={!raw.gamma.trim() ? text.defaultHalfPi : ''} invalid={fieldInvalid('gamma')} describedby="qubit-angle-help" onvalue={value => raw.gamma = value} onunit={unit => changeUnit('gamma', unit)} />
+        <QuantityField id="qubit-gamma" symbol="θ" name={text.rotationAngle} kind="angle" raw={raw.gamma} unit={units.gamma} state={!raw.gamma.trim() ? text.defaultHalfPi : ''} invalid={fieldInvalid('gamma')} describedby="qubit-angle-help" onvalue={value => raw.gamma = value} onunit={unit => changeUnit('gamma', unit)} />
         <div class="gate-buttons">{#each qubitGates.slice(6, 9) as gate}<button class="qubit-button" type="button" data-gate={gate.id} disabled={!mounted || !!active || !rotationValid} onclick={() => apply(gate.id)}>R<sub>{gate.id.slice(1).toLowerCase()}</sub></button>{/each}</div>
       </div>
       <div class="gate-section">
@@ -122,8 +135,7 @@
   .gate-section { min-width: 0; display: grid; gap: 10px; }
   .gate-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
   .gate-buttons :global(button) { flex: 1; }
-  .gate-pair { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
   .qubit-footer { grid-column: 1 / -1; min-width: 0; display: grid; gap: 16px; }
   .sphere-placeholder { aspect-ratio: 480 / 390; display: grid; place-items: center; }
-  @media (max-width: 44rem) { .qubit-simulator { grid-template-columns: minmax(0, 1fr); } .gate-pair { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 44rem) { .qubit-simulator { grid-template-columns: minmax(0, 1fr); } }
 </style>

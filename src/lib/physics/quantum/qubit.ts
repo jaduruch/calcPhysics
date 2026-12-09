@@ -12,6 +12,15 @@ export type GateId = typeof gateIds[number];
 export type Gate = Readonly<{ id: GateId; theta?: number; phi?: number; lambda?: number }>;
 export const zeroQubit: Qubit = [{ re: 1, im: 0 }, { re: 0, im: 0 }];
 const c = (re: number, im = 0): Complex => ({ re, im });
+/** Eigenstates of Z, X and Y, respectively; |±i⟩ = (|0⟩ ± i|1⟩)/√2. */
+export const qubitPresets: readonly Readonly<{ id: string; state: Qubit }>[] = [
+  { id: '0', state: zeroQubit },
+  { id: '1', state: [c(0), c(1)] },
+  { id: '+', state: [c(Math.SQRT1_2), c(Math.SQRT1_2)] },
+  { id: '−', state: [c(Math.SQRT1_2), c(-Math.SQRT1_2)] },
+  { id: 'i', state: [c(Math.SQRT1_2), c(0, Math.SQRT1_2)] },
+  { id: '−i', state: [c(Math.SQRT1_2), c(0, -Math.SQRT1_2)] }
+];
 const add = (a: Complex, b: Complex): Complex => c(a.re + b.re, a.im + b.im);
 const mul = (a: Complex, b: Complex): Complex => c(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
 const phase = (angle: number): Complex => c(Math.cos(angle), Math.sin(angle));
