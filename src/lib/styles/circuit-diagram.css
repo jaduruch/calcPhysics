@@ -8,10 +8,18 @@
 .circuit-diagram .resistance, .circuit-diagram .power { --quantity-color: var(--color-text); }
 .circuit-diagram .quantity.muted { color: var(--color-diagram-muted); }
 .circuit-diagram .arrow, .circuit-diagram .guide, .circuit-diagram .resistor { fill: none; stroke: currentColor; stroke-width: 2; }
+.circuit-diagram .ground { stroke-width: 4; stroke-linecap: butt; }
+.circuit-diagram .junction { fill: currentColor; }
+.circuit-diagram .voltage-label { fill: var(--color-accent); }
+.circuit-diagram .quantity.muted .voltage-label { fill: var(--color-diagram-muted); }
+.circuit-diagram .voltage-arrow { stroke: var(--color-accent); }
+.circuit-diagram .quantity.muted .voltage-arrow { stroke: var(--color-diagram-muted); }
 .circuit-diagram .guide { stroke-width: 1; }
 .circuit-diagram .resistor { fill: var(--color-surface-raised); }
 .circuit-diagram rect.resistor { rx: 3px; ry: 3px; }
 .circuit-diagram text { fill: currentColor; font-size: 19px; }
+.circuit-diagram svg.selection-active .wire-label { fill: var(--color-diagram-muted); }
 .circuit-diagram .symbol { font-family: Georgia, serif; font-style: italic; font-size: 24px; }
+.circuit-diagram .subscript { baseline-shift: sub; font-size: 12px; }
 .circuit-diagram .unit { font-size: 16px; }
 .circuit-diagram figcaption { font-size: .75rem; color: var(--color-text-muted); }

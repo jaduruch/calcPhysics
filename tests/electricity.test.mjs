@@ -10,9 +10,9 @@ import { parseQuantityInUnit } from '../src/lib/calculators/quantities.ts';
 const near = (a,b) => assert.ok(Math.abs(a-b) <= 1e-12 * Math.max(1,Math.abs(b)), `${a} != ${b}`);
 const solve = (id, input) => { const r = solveElectrical(id,input); assert.equal(r.status,'success',JSON.stringify(r)); return r.outputs; };
 const typical = { R: 100, R1: 1000, R2: 2000, RL: 1000, U: 12, U1: 230, Uin: 12, Up: 10, I: .1, I2: 1, Ip: 2, N: 100, N1: 100, N2: 10, eta: .9, n: 10, C1: 1e-6, C2: 1e-6, C: 1e-6, L: .01, L1: .01, L2: .02, f: 1000, t: .001, phi: .3, a: 2, b: 3, c: 4, A: .001, l: .1, mu: 100, er: 2, d: .002, dt: .01, dPhi: .002, dI: .2, P: 3, Q: .001, E: 500, B: .2, v: 4 };
-test('all nine subtopics have real models and valid formulas', () => {
+test('all ten subtopics have real models and valid formulas', () => {
   const children = topics.filter(t => t.parentId === 'electromagnetism');
-  assert.equal(children.length,9);
+  assert.equal(children.length,10);
   assert.ok(!children.some(topic => topic.id === 'transformers'));
   const transformerModel = models.find(model => model.id === 'transformer');
   assert.equal(transformerModel.topicId, 'inductors');

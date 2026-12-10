@@ -17,7 +17,7 @@ Stand: 17.11.2026, lokaler Repositoryzustand. Diese Übersicht ersetzt die veral
 | Footer | Gruppierte Projekt-, Hilfe-/Referenz- und Rechtslinks; E-Mail, Instagram, GitHub mit Logos ohne Pfeile; Sprachwechsel |
 | Prüfwerkzeuge | Fach-/Inhalts-/Registrytests mit Node, Svelte-/Typprüfung, Produktionsbuild; gezielte Browserprüfungen separat |
 
-Die aktuelle Themenliste steht in [AGENTS.md](../AGENTS.md); die Registry bleibt die ausführbare Quelle. Quellumfang und sichtbare Karten nicht verwechseln: Elektrotechnik enthält 44 zugrunde liegende Rechendefinitionen, 29 registrierte Definitionen und 25 Karten. Die Formelbuch-Zahlen beschreiben Quellbeziehungen, keine Zahl zusätzlicher Karten.
+Die aktuelle Themenliste steht in [AGENTS.md](../AGENTS.md); die Registry bleibt die ausführbare Quelle. Quellumfang und sichtbare Karten nicht verwechseln: Elektrotechnik enthält 52 zugrunde liegende Rechendefinitionen, 37 registrierte Definitionen und 33 Karten. Die Formelbuch-Zahlen beschreiben Quellbeziehungen, keine Zahl zusätzlicher Karten.
 
 ## Aktuelle verbindliche Modellstruktur
 

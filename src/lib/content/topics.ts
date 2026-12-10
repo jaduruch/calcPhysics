@@ -1,3 +1,4 @@
+import {opampModels} from './opamp.ts';
 import {inertiaDerivationModel} from './inertia-derivations.ts';
 import {rigidModels} from './rigid-body.ts';
 import {collisionModels} from './collisions.ts';
@@ -62,6 +63,7 @@ export const topics: readonly Topic[] = [
   {"id": "resonant-circuits", "parentId": "electromagnetism", "path": "/electromagnetism/resonant-circuits", "title": "Resonant Circuits", "description": "Series and parallel RLC resonance, quality factor, bandwidth and frequency-dependent impedance.", "symbol": "03.6", "published": true},
   {"id": "gain-and-attenuation", "parentId": "electromagnetism", "path": "/electromagnetism/gain-and-attenuation", "title": "Gain & Attenuation", "description": "Voltage, current and power ratios expressed as gain and attenuation in decibels.", "symbol": "03.7", "published": true},
   {"id": "filters", "parentId": "electromagnetism", "path": "/electromagnetism/filters", "title": "Filters", "description": "Unloaded RC and RL high-pass and low-pass filters, cutoff frequency, gain and output phase.", "symbol": "03.8", "published": true},
+  {id:'operational-amplifiers',parentId:'electromagnetism',path:'/electromagnetism/operational-amplifiers',title:'Operational Amplifiers',description:'Amplifiers, Schmitt triggers with hysteresis, and active RC integrators and differentiators with circuit diagrams and waveforms.',symbol:'03.10',published:true},
   {"id": "three-phase", "parentId": "electromagnetism", "path": "/electromagnetism/three-phase", "title": "Three-Phase Systems", "description": "Balanced star and delta connections, three-phase power and generator phase voltages separated by 120 electrical degrees.", "symbol": "03.9", "published": true},
   { id: 'si-reference', seo: {"title": "SI Units & Physical Constants | calcPhysics", "description": "Look up SI base units, the 22 named derived units, unit relationships and physical constants, including exact definitions and measurement uncertainties."}, parentId: null, path: '/si-units-and-constants', title: 'SI Units & Physical Constants', navigationTitle: 'Units', description: 'Explore the seven SI base units, all 22 derived units with special names, useful unit relationships and key physical constants.', symbol: 'SI', published: true },
   { id: 'mechanics', seo: {"title": "Mechanics Calculators & Formulas | calcPhysics", "description": "Calculate motion, forces, energy, momentum, orbital periods and fluid flow. Mechanics formulas with unit conversions, calculation steps and diagrams."}, parentId: null, path: '/mechanics', title: 'Mechanics', description: 'Calculate motion, forces, pressure and fluid flow. Explore kinematics, dynamics, fluid statics and continuity with unit conversions, formulas and models.', symbol: '01', published: true },
@@ -86,6 +88,7 @@ export const models: readonly ModelDefinition[] = [
   ...[...collisionModels].reverse(),
   momentumModels[1],
   ...electricalModels,
+  ...opampModels,
   ...resourceModels.filter(model=>!model.id.startsWith('book-')),
   springOscillatorModel,circularSpringModel,
   qubitModel,

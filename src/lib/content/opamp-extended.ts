@@ -1,0 +1,24 @@
+import type {ResourceField} from './resource-catalog.ts';
+import type {OpampId} from '../physics/opamp.ts';
+import {isSchmitt,isRcOpamp} from '../physics/opamp-extended.ts';
+const f=(id:string,name:string,symbol:string,kind:ResourceField['kind']):ResourceField=>({id,name,symbol,kind});
+export const extendedOpampIds:OpampId[]=['opamp-schmitt-inverting','opamp-schmitt-noninverting','opamp-integrator','opamp-differentiator'];
+export const extendedOpampTitles:Partial<Record<OpampId,string>>={
+ 'opamp-schmitt-inverting':'Inverting Schmitt Trigger','opamp-schmitt-noninverting':'Non-inverting Schmitt Trigger','opamp-integrator':'RC Integrator','opamp-differentiator':'RC Differentiator'
+};
+export function extendedOpampFields(id:OpampId):ResourceField[]|null{
+ if(isSchmitt(id))return [f('R1','Schmitt input or reference resistance','R_1','resistance'),f('R2','positive feedback resistance','R_2','resistance'),f('k','resistance ratio R1/R2','k','dimensionless'),f('Ur','reference voltage','U_{ref}','voltage'),f('Uh','high output saturation voltage','U_{OH}','voltage'),f('Ul','low output saturation voltage','U_{OL}','voltage'),f('Tu','upper switching threshold','U_{T+}','voltage'),f('Tl','lower switching threshold','U_{T-}','voltage'),f('W','hysteresis width','U_H','voltage'),f('Ui','input voltage','U_{in}','voltage'),f('Uo','output voltage','U_{out}','voltage')];
+ if(!isRcOpamp(id))return null;
+ const integral=id==='opamp-integrator';
+ return [f('R',integral?'input resistance':'feedback resistance',integral?'R_1':'R_2','resistance'),f('C',integral?'feedback capacitance':'input capacitance',integral?'C_2':'C_1','capacitance'),f('tau','RC time constant','\\tau','time'),f('fd','unity-gain frequency','f_D','frequency'),
+ f('f','sinusoidal input frequency','f','frequency'),f('Xc','capacitive reactance magnitude','X_C','resistance'),f('G','sinusoidal gain magnitude','G','dimensionless'),f('Ai','sinusoidal input amplitude','\\hat U_{in}','voltage'),f('Ao','sinusoidal output amplitude','\\hat U_{out}','voltage'),
+ f('u',integral?'constant input voltage over the interval':'output voltage for a linear input ramp',integral?'u_{in}':'u_{out}','voltage'),f('slope',integral?'output voltage slope':'input voltage slope',integral?'\\dot u_{out}':'\\dot u_{in}','voltageRate'),f('du',integral?'output voltage change':'input voltage change',integral?'\\Delta u_{out}':'\\Delta u_{in}','voltage'),f('dt','time interval','\\Delta t','time'),
+ ...(integral?[f('Ustart','initial output voltage','u_{out,0}','voltage'),f('Uend','final output voltage','u_{out,1}','voltage')]:[])];
+}
+export const schmittAssumption='Ideal Schmitt trigger with positive feedback and specified output saturation levels UOH > UOL. R1 and R2 are positive; k = R1/R2. No input currents, offset, propagation delay or output loading. Inside the hysteresis band, the output depends on its previous state. At an exact threshold, no transition is forced; a specified previous state is retained. Saturation levels are actual output voltages, not assumed supply rails.';
+export const schmittInvertingNote='The input connects to the minus terminal. R1 connects the plus terminal to Uref; R2 connects it to the output. Rising input switches high to low at UT+; falling input switches low to high at UT−.';
+export const schmittNoninvertingNote='R1 connects the input to the plus terminal; R2 connects the output to the plus terminal. The minus terminal is fixed at Uref. Rising input switches low to high at UT+; falling input switches high to low at UT−.';
+export const rcAssumption='Ideal active RC circuit with negative feedback, positive R and C, and a grounded plus input. Sinusoidal calculations describe steady-state amplitudes; G is a positive magnitude, not a signed voltage ratio. The integrator leads by 90° and the differentiator lags by 90°. Supply limits, saturation, bandwidth, offsets and stabilizing components are not included.';
+export const integratorNote='R1 is the input resistor and C2 the feedback capacitor. For a constant input over Δt, Δuout = −uin Δt/(R1 C2). An absolute output voltage requires its initial value. The ideal integrator has no finite DC gain. Waveforms show an interval of constant input; arbitrary functions and impulses are not simulated.';
+export const differentiatorNote='C1 is the input capacitor and R2 the feedback resistor. For a linear input ramp over Δt > 0, uout = −R2 C1 Δuin/Δt. A constant input produces zero output. An ideal voltage step would require an impulse, so step transitions are not displayed as finite pulses.';
+export function extendedOpampNotes(id:OpampId):string[]|null{return isSchmitt(id)?[schmittAssumption,id==='opamp-schmitt-inverting'?schmittInvertingNote:schmittNoninvertingNote]:isRcOpamp(id)?[rcAssumption,id==='opamp-integrator'?integratorNote:differentiatorNote]:null;}

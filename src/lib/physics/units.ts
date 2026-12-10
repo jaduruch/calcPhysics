@@ -4,6 +4,7 @@
  * Reference: https://ssd.jpl.nasa.gov/astro_par.html
  */
 export const unitGroups = {
+  voltageRate: {si:'V/s',units:[{symbol:'V/s',factor:1}]},
   inertia: {si:'kg m²',units:[{symbol:'kg m²',factor:1}]},
   angularMomentum: {si:'kg m²/s',units:[{symbol:'kg m²/s',factor:1}]},
   momentum: {si:'kg m/s',units:[{symbol:'kg m/s',factor:1},{symbol:'N s',factor:1}]},
@@ -101,7 +102,7 @@ export const unitNames: Partial<Record<QuantityKind, string>> = {
   temperature: 'kelvin', temperatureDifference: 'kelvin interval', density: 'kilograms per cubic meter',
   heatCapacity: 'joules per kelvin', specificHeat: 'joules per kilogram kelvin', specificEnergy: 'joules per kilogram',
   expansionCoefficient: 'inverse kelvin', thermalResistance: 'kelvins per watt', intensity: 'watts per square meter', opticalPower: 'inverse meter (diopter)', mass: 'kilogram',
-  voltage: 'volt', current: 'ampere', resistance: 'ohm', capacitance: 'farad', inductance: 'henry',
+  voltageRate: 'volts per second', voltage: 'volt', current: 'ampere', resistance: 'ohm', capacitance: 'farad', inductance: 'henry',
   frequency: 'hertz', power: 'watt', apparentPower: 'volt-ampere', reactivePower: 'var',
   energy: 'joule', charge: 'coulomb', area: 'square meter', flux: 'weber', fluxDensity: 'tesla',
   fieldStrength: 'amperes per meter', electricField: 'volts per meter', reluctance: 'amperes per weber',
