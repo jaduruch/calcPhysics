@@ -9,7 +9,7 @@
  let {modelId}:{modelId:string}=$props();
  const mode=$derived(modelId.startsWith('rigid-inertia')?'inertia':modelId.slice(6) as RigidMode);
  const shape=$derived((modelId.startsWith('rigid-inertia-')?modelId.slice(14):'general') as Shape);
- let raw=$state<Record<string,string>>({}),units=$state<Record<string,string>>({}),focused=$state<string|null>(null),target=$state<string|null>(null),selected=$state(0);
+ let raw=$state<Record<string,string>>({}),units=$state<Record<string,string>>({}),focused=$state<string|null>(null),selected=$state(0);
  const fields=$derived(fieldsForRigid(mode,shape));
  const unit=(key:string)=>units[key]??defaultInputUnit(rigidFields[mode].find(f=>f.id===key)!.kind);
  const parsed=$derived(Object.fromEntries(fields.map(f=>[f.id,parseQuantityInUnit(raw[f.id]??'',f.kind,unit(f.id))])));
@@ -24,7 +24,7 @@
  <div class="input-grid">{#each fields as f}<div onfocusin={()=>focused=f.id} onfocusout={event=>{if(!(event.relatedTarget instanceof Node)||!event.currentTarget.contains(event.relatedTarget))focused=null;}}>
  <QuantityField id={`${modelId}-${f.id}`} name={f.name} symbol={f.symbol} kind={f.kind} raw={raw[f.id]??''} unit={unit(f.id)} invalid={invalid.includes(f.id)||result.conflicts.includes(f.id)||result.impossible.includes(f.id)||result.numerical.includes(f.id)} describedby={`${modelId}-status`} onvalue={v=>edit(f.id,v)} onunit={v=>{units[f.id]=v;selected=0;}}/>
  </div>{/each}</div>
- <CalculatorTools onreset={()=>{raw={};units={};target=null;focused=null;selected=0;}}/>
+ <CalculatorTools onreset={()=>{raw={};units={};focused=null;selected=0;}}/>
  <div id={`${modelId}-status`} aria-live="polite">
  {#if invalid.length}<p class="status error">{text('Use positive mass, inertia and body dimensions; energies and axis distances must be nonnegative. Angular quantities and velocities may be signed.')}</p>{/if}
  {#if result.conflicts.length}<p class="status error">{resourceUi.conflict}</p>{/if}
@@ -39,7 +39,6 @@
  {#if !result.steps.length&&!result.conflicts.length&&!result.impossible.length&&!result.numerical.length}<p class="status">{fields.every(f=>result.values[f.id]!==undefined)?resourceUi.consistent:text('Enter known quantities; each independent relation is evaluated as soon as it is determined.')}</p>{/if}
  </div>
  {#if results.length>1}<div class="calculator-modes" role="group" aria-label={text('Diagram solution')}>{#each results as _,index}<button type="button" aria-pressed={selected===index} onclick={()=>selected=index}>{resourceUi.solution} {index+1}</button>{/each}</div>{/if}
- <div class="calculator-modes" role="group" aria-label={text('Highlight a quantity')}>{#each fields as f}<button type="button" aria-pressed={target===f.id} onclick={()=>target=target===f.id?null:f.id}>{text(f.name)}</button>{/each}</div>
- <RigidBodyDiagram {mode} {shape} values={result.values} active={focused??target}/>
+ <RigidBodyDiagram {mode} {shape} values={result.values} active={focused}/>
  <p class="assumption">{text(rigidAssumptions[mode])}</p>
 </CalculatorShell>

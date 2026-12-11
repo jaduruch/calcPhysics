@@ -67,3 +67,34 @@ test('diagram scales real dimensions consistently and orientation changes no sol
  const v={R:2,r:1,d:3,I0:5};const a=rigidGeometry('tube',v,0),b=rigidGeometry('tube',v,90);close(a.radius/a.innerRadius,2);close(a.offset/a.radius,1.5);assert.deepEqual(v,{R:2,r:1,d:3,I0:5});assert.notEqual(a.marker.x,b.marker.x);
  assert.equal(rigidGeometry('ring',{},0).offset,undefined);assert.equal(rigidGeometry('general',{Er:0,Et:0},0).energyRatio,undefined);
 });
+
+test('3D meshes preserve known proportions, parallel-axis scale and finite projections',async()=>{
+ const {rigidMesh,projectRigid}=await import('../src/lib/visualization/rigid-scene.ts');
+ const tube=rigidMesh('tube',{R:4,r:2,d:3});
+ close(tube.inner/tube.radius,.5);close(tube.offset/tube.radius,.75);
+ const box=rigidMesh('cuboid',{a:6,b:2});close(box.a/box.b,3);
+ const scaled=rigidMesh('tube',{R:40,r:20,d:30});close(tube.radius,scaled.radius);close(tube.offset,scaled.offset);
+ for(const shape of ['general','ring','cylinder','tube','sphere','shell','cone','rod','cuboid']) {
+  const mesh=rigidMesh(shape,{});assert.ok(mesh.faces.length>0);
+  for(const face of mesh.faces)for(const point of face)for(const yaw of [0,.7,Math.PI]) {
+   const projected=projectRigid(point,yaw,.55);
+   assert.ok(Object.values(projected).every(Number.isFinite));
+  }
+ }
+ assert.ok(rigidMesh('shell',{}).faces.length<rigidMesh('sphere',{}).faces.length);
+ const bottom=projectRigid([20,0,-100],.6,.5),top=projectRigid([20,0,100],.6,.5);
+ close(bottom.x,top.x);assert.ok(top.y<bottom.y);
+});
+
+test('3D dashes stay attached to model coordinates under camera rotation',async()=>{
+ const {rigidDashSegments,projectRigid}=await import('../src/lib/visualization/rigid-scene.ts');
+ const segments=rigidDashSegments([0,0,-110],[0,0,150]);
+ assert.equal(segments.length,24);
+ assert.deepEqual(segments[0],[[0,0,-110],[0,0,-104]]);
+ for(const pitch of [0,.5,1.4]) {
+  const p=segments[1].map(point=>projectRigid(point,.7,pitch));
+  close(Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y),6*Math.cos(pitch));
+ }
+ assert.deepEqual(rigidDashSegments([1,2,3],[1,2,3]),[]);
+ assert.deepEqual(rigidDashSegments([0,0,0],[0,0,3]),[[[0,0,0],[0,0,3]]]);
+});

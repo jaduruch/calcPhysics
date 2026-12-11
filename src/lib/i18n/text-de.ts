@@ -1,5 +1,15 @@
 /** Explicit editorial translations; identifiers, equations and unit symbols are untouched. */
 export const germanText: Record<string, string> = {
+ "Velocity triangle with horizontal and vertical components and direction angle":"Geschwindigkeitsdreieck mit waagrechter und senkrechter Komponente sowie Richtungswinkel",
+ "Zero speed: the velocity triangle collapses to a point.":"Geschwindigkeit null: Das Geschwindigkeitsdreieck fällt zu einem Punkt zusammen.",
+ "The triangle shows the direction and relative component lengths; its size is normalized.":"Das Dreieck zeigt die Richtung und die relativen Komponentenlängen; seine Grösse ist normiert.",
+ "Schematic triangle: the direction is not yet determined.":"Schematisches Dreieck: Die Richtung ist noch nicht bestimmt.",
+
+ "Drag to rotate the 3D view. Arrow keys rotate; Home resets the view. Unknown dimensions and axial depths are schematic.":"3D-Ansicht durch Ziehen drehen. Pfeiltasten drehen, Pos1 setzt die Ansicht zurück. Unbekannte Abmessungen und axiale Tiefen sind schematisch.",
+ "Interactive 3D rigid body":"Interaktiver starrer Körper in 3D",
+ "Rotate the 3D body":"3D-Körper drehen",
+ "Axial arrows show signed directions with normalized lengths. Zero and unknown components have no arrow.":"Axiale Pfeile zeigen vorzeichenbehaftete Richtungen mit normierten Längen. Für null und unbekannte Komponenten wird kein Pfeil gezeichnet.",
+
  "The input ramp shows voltage change relative to its starting value.":"Die Eingangsrampe zeigt die Spannungsänderung gegenüber ihrem Anfangswert.",
  "Ideal integration law":"Ideales Integrationsgesetz",
  "Ideal differentiation law":"Ideales Differentiationsgesetz",

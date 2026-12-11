@@ -7,11 +7,13 @@
  import {resourceFormula,resourceQuantity} from '#lib/calculators/resource-equations.ts';
  import {defaultInputUnit,unitGroups,getUnit,fromSI} from '#lib/physics/units.ts';
  import {text,calculatorUi,resourceUi} from '#lib/i18n/runtime.ts';
+ import VelocityTriangle from './VelocityTriangle.svelte';
  import PulleyDiagram from './PulleyDiagram.svelte';
  import CalculatorShell from './CalculatorShell.svelte';import CalculatorTools from './CalculatorTools.svelte';import QuantityField from './QuantityField.svelte';import EquationBlock from './EquationBlock.svelte';
  let {modelId}:{modelId:string}=$props();
  const definition=$derived(combinedDefinition(modelId)!);
  const domains=$derived(combinedDomains(definition.relations));
+ let focused=$state<string|null>(null);
  let raw=$state<Record<string,string>>({}),units=$state<Record<string,string>>({});
  const unit=(key:string)=>units[key]??defaultInputUnit(definition.fields.find(f=>f.id===key)!.kind);
  const parsed=$derived(Object.fromEntries(definition.fields.map(f=>[f.id,parseQuantityInUnit(raw[f.id]??'',f.kind,unit(f.id))])));
@@ -23,9 +25,10 @@
 </script>
 <CalculatorShell>
  <div class="input-grid">{#each definition.fields as f}
+ <div onfocusin={()=>focused=f.id} onfocusout={event=>{if(!(event.relatedTarget instanceof Node)||!event.currentTarget.contains(event.relatedTarget))focused=null;}}>
  <QuantityField id={`${modelId}-${f.id}`} name={f.name} symbol={f.symbol} kind={f.kind} raw={raw[f.id]??''} unit={unit(f.id)} invalid={invalid.includes(f.id)||result.conflicts.includes(f.id)||result.impossible.includes(f.id)||result.numerical.includes(f.id)} describedby={`${modelId}-status`} onvalue={v=>{raw[f.id]=v;}} onunit={v=>{units[f.id]=v;}}/>
- {/each}</div>
- <CalculatorTools onreset={()=>{raw={};units={};}}/>
+ </div>{/each}</div>
+ <CalculatorTools onreset={()=>{raw={};units={};focused=null;}}/>
  <div id={`${modelId}-status`} aria-live="polite">
  {#if invalid.length}<p class="status error">{resourceUi.invalid}</p>{/if}
  {#if result.conflicts.length}<p class="status error">{resourceUi.conflict}</p>{/if}
@@ -36,6 +39,7 @@
  {#each equations as group,index}{#if equations.length>1}<p class="status">{resourceUi.solution} {index+1}</p>{/if}{#each group as equation}<EquationBlock label={equation.label} equations={[equation.expression]}/>{/each}{/each}
  {#if !result.steps.length&&!result.conflicts.length&&!result.impossible.length&&!result.numerical.length}<p class="status">{definition.fields.every(f=>result.values[f.id]!==undefined)?resourceUi.consistent:text('Enter known quantities; each independent relation is evaluated as soon as it is determined.')}</p>{/if}
  </div>
+ {#if modelId==='book-speed-components'}<VelocityTriangle values={result.values} {focused}/>{/if}
  {#if modelId==='book-pulley-force'}<div class="motion-chart-grid"><PulleyDiagram mode="force" enteredCount={result.values.n} result={result.values.n!==undefined&&result.values.F!==undefined&&result.values.Fg!==undefined?{status:'success',values:result.values,outputs:{},target:null,assumed:[]}:null}/><PulleyDiagram mode="travel" enteredCount={result.values.n} result={result.values.n!==undefined&&result.values.s!==undefined&&result.values.h!==undefined?{status:'success',values:result.values,outputs:{},target:null,assumed:[]}:null}/></div>{/if}
  {#each definition.assumptions as assumption}<p class="assumption">{text(assumption)}</p>{/each}
 </CalculatorShell>
